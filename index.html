@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue To-Do List</title>
+    <script src="https://unpkg.com/vue@3"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>📝 To-Do List</h1>
+
+        <!-- Input tambah aktivitas -->
+        <input v-model="newTask" @keyup.enter="addTask" placeholder="Tambah aktivitas baru...">
+        <button @click="addTask">Tambah</button>
+
+        <!-- List aktivitas -->
+        <ul>
+            <li v-for="(task, index) in tasks" :key="index">
+                <span :class="{done: task.completed}" @click="toggleTask(index)">
+                    {{ task.text }}
+                </span>
+                <button @click="deleteTask(index)">❌</button>
+            </li>
+        </ul>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
